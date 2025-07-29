@@ -56,9 +56,9 @@ echo "$(date) Checking for changes in remote repository..."
 # empty and compare as changed.
 # The crontab sources this file with /bin/sh (dash), so keep it POSIX.
 cd $workdir || exit 1
-git fetch origin
+git fetch origin 64bit
 LOCAL=$(git rev-parse HEAD)
-REMOTE=$(git rev-parse origin/master)
+REMOTE=$(git rev-parse origin/64bit)
 
 if [ -z "$LOCAL" ] || [ -z "$REMOTE" ]; then
     echo "$(date) Could not read the local or remote version. Exiting..."
