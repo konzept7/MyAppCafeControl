@@ -262,12 +262,9 @@ if [[ "$installationPackage" == "server" ]] || [[ "$installationPackage" == "gat
             git pull origin 64bit
         fi
 
-        echo "Upgrading libseccomp2 on Buster (no-op on other OS versions)"
-        # Docker picks up the new library with the reboot at the end of this
-        # script. The once flag is deliberately left unset: the first update
-        # run executes all once scripts (crontab setup in 4.sh, and 10.sh
-        # retries this upgrade if it failed here).
-        bash /home/pi/srv/MyAppCafeControl/scripts/upgrade-libseccomp-buster.sh
+        # fast-forward once-scripts
+        cd /home/pi/srv/MyAppCafeControl
+        echo 9 > /scripts/version_flag
 
         if [ ! -d "/home/pi/srv/MyAppCafeControl/node_modules" ] ; then
             mkdir /home/pi/srv/MyAppCafeControl/node_modules
