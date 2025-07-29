@@ -258,7 +258,8 @@ if [[ "$installationPackage" == "server" ]] || [[ "$installationPackage" == "gat
             git clone https://github.com/konzept7/MyAppCafeControl
         else
             cd /home/pi/srv/MyAppCafeControl
-            git pull
+            git checkout 64bit
+            git pull origin 64bit
         fi
 
         echo "Upgrading libseccomp2 on Buster (no-op on other OS versions)"

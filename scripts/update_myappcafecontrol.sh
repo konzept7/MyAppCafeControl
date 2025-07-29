@@ -77,7 +77,7 @@ sudo systemctl stop myappcafecontrol.service
 # pull current version
 echo "$(date) Pulling current version..."
 git checkout .
-git pull origin master
+git pull origin 64bit
 
 # compare with the version before the pull; the working tree always matches the
 # new HEAD after it
